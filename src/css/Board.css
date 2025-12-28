@@ -1,0 +1,21 @@
+.board {
+    display: grid;
+    gap: 10px;
+    justify-content: center;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #ccc;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
