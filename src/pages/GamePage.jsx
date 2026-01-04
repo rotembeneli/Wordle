@@ -4,7 +4,7 @@ import InstructionsModal from "../components/InstructionsModal";
 import Keyboard from '../components/Keyboard';
 import Header from "../components/Header";
 import SettingsModal from "../components/SettingsModal";
-// import HelpModal from "../components/HelpModal";
+import HelpModal from "../components/HelpModal";
 // import StatsModal from "../components/StatsModal";
 
 
@@ -17,8 +17,20 @@ export default function GamePage() {
     const [gameOver, setGameOver] = useState(false);
     const [keyColors, setKeyColors] = useState({});
     const [message, setMessage] = useState("");
-    const [theme, setTheme] = useState("light");
-    const [colorBlindMode, setColorBlindMode] = useState(false);
+    const [theme, setTheme] = useState(() => {
+        try {
+            return localStorage.getItem("theme") || "light";
+        } catch (e) {
+            return "light";
+        }
+    });
+    const [colorBlindMode, setColorBlindMode] = useState(() => {
+        try {
+            return localStorage.getItem("colorBlindMode") === "true";
+        } catch (e) {
+            return false;
+        }
+    });
     const [showSettings, setShowSettings] = useState(false);
     const [showHelp, setShowHelp] = useState(false);
     const [showStats, setShowStats] = useState(false);
@@ -132,11 +144,19 @@ export default function GamePage() {
     }
 
     function toggleDarkMode() {
-        setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+        setTheme((prev) => {
+            const next = prev === "dark" ? "light" : "dark";
+            try { localStorage.setItem("theme", next); } catch (e) { }
+            return next;
+        });
     }
 
     function toggleColorBlindMode() {
-        setColorBlindMode((prev) => !prev);
+        setColorBlindMode((prev) => {
+            const next = !prev;
+            try { localStorage.setItem("colorBlindMode", next ? "true" : "false"); } catch (e) { }
+            return next;
+        });
     }
 
 
@@ -159,7 +179,7 @@ export default function GamePage() {
                     />
                 )}
 
-                {/* {showHelp && <HelpModal onClose={() => setShowHelp(false)} />} */}
+                {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
 
                 {/* {showStats && <StatsModal onClose={() => setShowStats(false)} />} */}
 
